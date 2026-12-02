@@ -10,6 +10,10 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 3. [Research Command (`/research`)](#research-command-research) — [Full guide →](19-research-command.md)
 
 ### Features covered in this file
+4. [New in v1.0.118](#new-in-v10118)
+4. [New in v1.0.117](#new-in-v10117)
+4. [New in v1.0.116](#new-in-v10116)
+4. [New in v1.0.115](#new-in-v10115)
 4. [New in v1.0.113](#new-in-v10113)
 4. [New in v1.0.112](#new-in-v10112)
 4. [New in v1.0.111](#new-in-v10111)
@@ -115,6 +119,140 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 22. [Project Initialization (`/init`)](#project-initialization-init)
 23. [Enhanced Pull Request Creation (`/delegate`)](#enhanced-pull-request-creation-delegate)
 24. [Staying Up to Date](#staying-up-to-date)
+
+---
+
+## New in v1.0.118
+
+Released: 2026-12-01
+
+### Commands and Interface
+
+- The transcript is concise by default: each run of tool calls folds into one row. Ctrl+O steps through collapsed, grouped, and detailed views; `/settings timelineExpansion` sets one
+- `/after`, `/every`, and `/loop` accept natural-language schedules with Auto selected, even before your first prompt
+- Choosing Default in `/agent` restores the administrator-managed model after using a custom agent that specifies its own model
+- `/move` reports when Git worktree overrides leave uncommitted changes in the original worktree
+- `/sandbox` explains when process launching is disabled on Linux
+- Custom status line commands receive the current model's token usage (`context_window.current_usage`) for models from `providers.json`
+
+### Settings and Configuration
+
+- Set `COPILOT_ALLOW_PROCESS_SPAWN=0` before starting Copilot CLI to prevent its runtime from launching child processes, including shell commands and Git
+- Command hooks can find scripts next to their hook file via `COPILOT_HOOK_DIR`, even when the global `env` setting defines that variable
+- CLI subcommands honor your saved proxy settings when installing plugins, browsing marketplaces, adding skills from URLs, and checking for updates
+- `COPILOT_OFFLINE=true` lets you browse cached plugin marketplace catalogs without contacting the remote
+- An SDK session option excludes session-owned extensions while keeping other extension sources available
+
+### Permissions
+
+- Assisted Permissions can skip confirmation for deleting unchanged Git-tracked files and for non-force pushes to eligible non-default branches in the session's repository
+- Git configuration and hooks stay read-only in sandboxed repositories granted write access through `readwritePaths`
+- `/logout` keeps the current session signed out instead of signing back in with another credential
+
+### Behavior Changes
+
+- Editing files that mix LF and CRLF preserves line endings on unchanged lines; a UTF-8 BOM and indentation are preserved on the first line
+- Output in `copilot -p` no longer clears the terminal, moves the cursor, or changes the window title when it contains control sequences
+- MCP startup warnings are grouped into concise summaries; open `/mcp` for details
+- Organization custom agents use their configured model when available and `--model` is not specified
+
+---
+
+## New in v1.0.117
+
+Released: 2026-11-27
+
+### Settings and Configuration
+
+- `sandbox.userPolicy.network.extraCaCertificates` (user or managed settings) trusts custom CA certificates for sandboxed commands through TLS-intercepting proxies
+- Custom agents can opt in to tools with explicit tool exposure; subagents respect the tool list in their custom agent file, even when it has no prompt
+- Copilot CLI starts without plugins when it cannot read or parse `config.json`, leaving the file unchanged
+
+### Permissions and Autopilot
+
+- Approving an MCP server's tools no longer also approves built-in requests (such as shell commands or memory stores) when the server name matches a built-in permission type
+- Starting in autopilot asks before launching each extension instead of denying all of them
+- Autopilot with Assisted Permissions can retry an automatically denied action once if you ask in a later chat message; the retry still goes through permission review
+- In plan mode, Assisted Permissions asks before actions such as creating a Git branch or installing packages
+- `--trust-folder` from a subdirectory no longer runs the repository root's hooks when `--add-dir` names a folder in the same repository
+
+### Commands and Interface
+
+- `/mcp` commands and `--disable-mcp-server` match server names regardless of capitalization (exact matches take precedence)
+- `/mcp search` explains why a registry server can't be installed
+- `/sandbox policy` warns about grants pointing to broken symlinks
+- The `/model` picker shows service notices and marks retiring models
+- `/tasks` keeps running tasks on one line in narrow terminals and shows the reasoning effort a subagent uses
+- Quitting with `/exit` or Ctrl+D discards queued prompts
+
+### Behavior Changes
+
+- Background agents can continue their conversations after restarting the CLI and resuming a session
+- Shared sessions resume even if their selected model is unavailable, so you can pick another with `/model`
+- Set `COPILOT_MCP_TOOL_CACHE=false` to keep the MCP tool cache disabled across reloads
+- Git commits, branch creation, and stashing work again in linked worktrees that the sandbox can write to
+
+---
+
+## New in v1.0.116
+
+Released: 2026-11-25
+
+### Settings and Configuration
+
+- `env` setting sets environment variables for every process Copilot starts (shell commands, local LSP and MCP servers, hooks, and extensions), with or without the sandbox
+- Build-time JSON Schema for extension manifests
+- Experimental extensions use Enabled/Disabled controls; existing Load Only settings migrate to disabled with a one-time notice
+- Workspace MCP servers load from `.mcp.json` and `.github/mcp.json` even when the files contain comments or trailing commas
+
+### Interface
+
+- Click "Jump to latest" in the fullscreen timeline to return to the newest output and resume following it
+- Ctrl+T shows or hides Gemini reasoning summaries and saves your choice
+- Closed background sessions appear as saved in the Sessions tab and reopen with their history on Enter
+- The Sessions browser lists cloud sessions beyond the first page
+- Choose the context size for supported models in ACP-compatible editors without changing saved defaults
+
+### MCP Servers
+
+- `/mcp` warns when a plugin and a standalone MCP server connect to the same endpoint and shows how to disable one
+- Startup summarizes MCP server status when attention is needed; `/mcp auth <name>` is required before a browser opens for initial sign-in
+- A prompt passed with `-i`, a repository startup prompt, or a restored schedule waits up to 30 seconds for MCP servers started by trusting the folder
+
+### Behavior Changes
+
+- Plan approval no longer offers the fleet option; start fleet mode with `/fleet`
+- When the sandbox blocks a command, Copilot stops and, if your policy allows it, says you could disable the sandbox for the session
+- `/restart` keeps the custom agent chosen with `/agent`
+- `--log-dir` puts extension process logs in the same directory as the CLI process log
+
+---
+
+## New in v1.0.115
+
+Released: 2026-11-23
+
+### Models
+
+- GPT-6.2 Astra and Gemini 4 Hydrogen (with Extra High reasoning support when available for your account) are available in the model picker
+- MAI-Code-2-Flash is available in `/model` under New models
+- `/model` can manage configured provider models directly; press `Ctrl+X` then `A` to add (and optionally switch to) custom provider models in local sessions
+
+### Commands and Settings
+
+- `showTimelineTimestamps` setting shows start times, end times, and elapsed durations on timeline items
+- `/sandbox` policy shows the GitHub account sandboxed `gh` commands use
+- `sandbox.userPolicy.seatbelt.extraMachLookups` allows specific macOS Mach service lookups in sandboxed commands without enabling Keychain access
+- Windows sandbox package queries are enabled by default; set `sandbox.userPolicy.capabilities` to `[]` to opt out
+- Native extensions can activate lazily when users invoke their declared slash commands
+- ACP editors that support forms get structured clarification questions
+
+### Behavior Changes
+
+- An empty `--available-tools` value (`--available-tools=`) now gives the model no tools instead of every tool
+- `/delegate` explains that a login is needed when you are not signed in
+- `disableAllHooks` leaves hooks from managed policy running
+- The footer shows the current model and reasoning effort when resuming a session
 
 ---
 
