@@ -10,6 +10,7 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 3. [Research Command (`/research`)](#research-command-research) — [Full guide →](19-research-command.md)
 
 ### Features covered in this file
+4. [New in v1.0.118](#new-in-v10118)
 4. [New in v1.0.117](#new-in-v10117)
 4. [New in v1.0.116](#new-in-v10116)
 4. [New in v1.0.115](#new-in-v10115)
@@ -118,6 +119,42 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 22. [Project Initialization (`/init`)](#project-initialization-init)
 23. [Enhanced Pull Request Creation (`/delegate`)](#enhanced-pull-request-creation-delegate)
 24. [Staying Up to Date](#staying-up-to-date)
+
+---
+
+## New in v1.0.118
+
+Released: 2026-12-01
+
+### Commands and Interface
+
+- The transcript is concise by default: each run of tool calls folds into one row. Ctrl+O steps through collapsed, grouped, and detailed views; `/settings timelineExpansion` sets one
+- `/after`, `/every`, and `/loop` accept natural-language schedules with Auto selected, even before your first prompt
+- Choosing Default in `/agent` restores the administrator-managed model after using a custom agent that specifies its own model
+- `/move` reports when Git worktree overrides leave uncommitted changes in the original worktree
+- `/sandbox` explains when process launching is disabled on Linux
+- Custom status line commands receive the current model's token usage (`context_window.current_usage`) for models from `providers.json`
+
+### Settings and Configuration
+
+- Set `COPILOT_ALLOW_PROCESS_SPAWN=0` before starting Copilot CLI to prevent its runtime from launching child processes, including shell commands and Git
+- Command hooks can find scripts next to their hook file via `COPILOT_HOOK_DIR`, even when the global `env` setting defines that variable
+- CLI subcommands honor your saved proxy settings when installing plugins, browsing marketplaces, adding skills from URLs, and checking for updates
+- `COPILOT_OFFLINE=true` lets you browse cached plugin marketplace catalogs without contacting the remote
+- An SDK session option excludes session-owned extensions while keeping other extension sources available
+
+### Permissions
+
+- Assisted Permissions can skip confirmation for deleting unchanged Git-tracked files and for non-force pushes to eligible non-default branches in the session's repository
+- Git configuration and hooks stay read-only in sandboxed repositories granted write access through `readwritePaths`
+- `/logout` keeps the current session signed out instead of signing back in with another credential
+
+### Behavior Changes
+
+- Editing files that mix LF and CRLF preserves line endings on unchanged lines; a UTF-8 BOM and indentation are preserved on the first line
+- Output in `copilot -p` no longer clears the terminal, moves the cursor, or changes the window title when it contains control sequences
+- MCP startup warnings are grouped into concise summaries; open `/mcp` for details
+- Organization custom agents use their configured model when available and `--model` is not specified
 
 ---
 

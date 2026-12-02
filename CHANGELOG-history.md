@@ -1,5 +1,10 @@
 # Documentation Updates
 
+## 2026-12-02 — Docs updated for v1.0.118
+
+- `README.md`: Bumped version note to v1.0.118
+- `16-new-features.md`: Added "New in v1.0.118" section (concise transcript and `timelineExpansion`, `COPILOT_ALLOW_PROCESS_SPAWN`, natural-language schedules, Assisted Permissions updates, editing fidelity fixes)
+
 ## 2026-11-27 — Docs updated for v1.0.117
 
 - `README.md`: Bumped version note to v1.0.117
