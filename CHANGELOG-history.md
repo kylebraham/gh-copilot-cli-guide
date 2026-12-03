@@ -1,5 +1,10 @@
 # Documentation Updates
 
+## 2026-12-03 — Docs updated for v1.0.119
+
+- `README.md`: Bumped version note to v1.0.119
+- `16-new-features.md`: Added "New in v1.0.119" section (Up-arrow recall of canceled prompts, session directory tool, OSC 7577 session resume, plugin update reporting, Assisted Permissions updates, `/move` and editing fixes)
+
 ## 2026-12-02 — Docs updated for v1.0.118
 
 - `README.md`: Bumped version note to v1.0.118

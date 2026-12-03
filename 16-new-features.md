@@ -10,6 +10,7 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 3. [Research Command (`/research`)](#research-command-research) — [Full guide →](19-research-command.md)
 
 ### Features covered in this file
+4. [New in v1.0.119](#new-in-v10119)
 4. [New in v1.0.118](#new-in-v10118)
 4. [New in v1.0.117](#new-in-v10117)
 4. [New in v1.0.116](#new-in-v10116)
@@ -119,6 +120,44 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 22. [Project Initialization (`/init`)](#project-initialization-init)
 23. [Enhanced Pull Request Creation (`/delegate`)](#enhanced-pull-request-creation-delegate)
 24. [Staying Up to Date](#staying-up-to-date)
+
+---
+
+## New in v1.0.119
+
+Released: 2026-12-02
+
+### Commands and Interface
+
+- Press Up to recall, newest first, prompts you submitted with Enter and canceled with Ctrl+C before they were sent
+- Press Esc to close `/settings` after saving without waiting for MCP servers to reconnect; `/mcp` shows which servers are restarting
+- The concise transcript shows tool calls as awaiting approval, and shows sub-agent and tool calls interrupted with Ctrl+C as cancelled, not failed
+- `/clear` and `/reset` recover an unsent prompt instead of silently losing it
+- `/mcp search` keeps showing results when a registry entry has an invalid display name or star count
+- `/move` keeps uncommitted changes, in-progress merges, cherry-picks, reverts, and squash merges, and no longer widens file permissions
+
+### Settings and Configuration
+
+- Enable the Change session directory tool in Settings to let the agent move the session's tools to another existing directory mid-session without reloading project configuration
+- Terminals that support the Program Resume Protocol (OSC 7577) automatically resume saved local sessions when they restart
+- Plugin updates report which plugins changed and which are already up to date, without reinstalling unchanged plugins
+- Nested `settings.json` preferences are honored when keys use snake_case or UPPER_CASE, such as `show_branch` under `footer`
+- `copilot -p --agent` can select custom agents provided by CLI extensions when extensions are enabled
+- In ACP mode, Copilot CLI honors `--max-ai-credits` and reports the current session mode on start or resume
+
+### Permissions
+
+- Assisted Permissions no longer auto-approves actions that match an explicit enterprise `permissions.ask` rule
+- Assisted Permissions can skip confirmation for eligible local Git commits that contain only changes made by Copilot's file tools in the current session
+- In Mission Control sessions, Assisted Permissions takes your answers to Copilot's questions into account when reviewing later actions
+- Signing in to an MCP server in another Microsoft Entra tenant asks which account to use when your default account belongs to a different tenant
+
+### Behavior Changes
+
+- Shell commands that `cd` into the working directory and then read `~-` or `$_` see the values set by `cd`
+- Edits and patches no longer corrupt unchanged characters in non-UTF-8 files
+- Hooks from installed plugins and `--plugin-dir` plugins run in untrusted folders; folder trust still gates repository hooks
+- In offline mode, `--model`, `/clear` and `/new` work with a model that a custom provider lists itself
 
 ---
 
