@@ -1,5 +1,10 @@
 # Documentation Updates
 
+## 2026-12-04 — Docs updated for v1.0.121
+
+- `README.md`: Bumped version note to v1.0.121
+- `16-new-features.md`: Added "New in v1.0.121" and "New in v1.0.120" sections (shared `/settings` dashboard, `transparentBackground`, ZIP plugin installs, `copilot skill remove` fix, `--extension-preload`, `--blind`, restored `--remote` flags, classic transcript removal)
+
 ## 2026-12-03 — Docs updated for v1.0.119
 
 - `README.md`: Bumped version note to v1.0.119

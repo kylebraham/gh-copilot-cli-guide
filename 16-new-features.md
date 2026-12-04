@@ -10,6 +10,8 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 3. [Research Command (`/research`)](#research-command-research) — [Full guide →](19-research-command.md)
 
 ### Features covered in this file
+4. [New in v1.0.121](#new-in-v10121)
+4. [New in v1.0.120](#new-in-v10120)
 4. [New in v1.0.119](#new-in-v10119)
 4. [New in v1.0.118](#new-in-v10118)
 4. [New in v1.0.117](#new-in-v10117)
@@ -120,6 +122,71 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 22. [Project Initialization (`/init`)](#project-initialization-init)
 23. [Enhanced Pull Request Creation (`/delegate`)](#enhanced-pull-request-creation-delegate)
 24. [Staying Up to Date](#staying-up-to-date)
+
+---
+
+## New in v1.0.121
+
+Released: 2026-12-04
+
+### Commands and Interface
+
+- `/settings` and `/config` share one dashboard across sessions; `/settings theme` and `/config theme` open the live-preview picker
+- New `transparentBackground` setting in `/settings` keeps your terminal's background and transparency with the GitHub theme
+- Expandable timeline rows show chevrons and support keyboard navigation; press `Ctrl+X`, then `R` to switch between the focused timeline and the full chronological transcript
+- `/share` and `/export` work while a response is still generating
+- `/security-review` checks committed branch changes on a clean working tree when scoped to a file
+- `/computer` is hidden from suggestions and `/help` in managed cloud sessions
+- Copying Markdown lists preserves nested indentation
+
+### Plugins, Skills, and MCP
+
+- Install marketplace plugins from HTTPS ZIP archives, with optional SHA-256 verification
+- `copilot skill remove <name>` deletes any project skill that `copilot skill list` shows, including `.agents/skills`, `.claude/skills`, and the current directory's `.github/skills`
+- Enter or replace an OAuth client secret and retry sign-in from the MCP authentication failure screen
+- MCP servers that need sign-in appear under "need sign-in" in the startup summary
+- Saved MCP tool approvals no longer count as sampling approvals; the CLI asks before unapproved sampling and declines it in Autopilot
+
+### Permissions and Autopilot
+
+- In Plan mode, Assisted Permissions no longer treats a request to make changes as approval to proceed
+- Commands that create, modify, or delete Git branches or tags follow normal shell approval rules
+- Autopilot with Assisted Permissions can retry a blocked action if you ask in a later message (review still required)
+- Autopilot continues past the first turn when a task needs more work with Claude Haiku 5.5
+
+### Behavior Changes
+
+- Rate-limit reset times 24 hours or more away display in your local time zone
+- A recurring schedule stops, and says why, when the conversation becomes too large to send
+- `Ctrl+C` or `SIGTERM` during `copilot -p` startup exits with status 130 or 143
+- `copilot -p` reports background agent failures before exiting
+- Image attachments retain more detail on models that support higher resolutions
+
+---
+
+## New in v1.0.120
+
+Released: 2026-12-03
+
+### Commands and Interface
+
+- Repeatable `--extension-preload` flag loads trusted Node.js modules before extensions start in local sessions
+- `--blind` with `--model` hides the selected model for blind evaluations
+- Approve a user-installed extension once for all repositories, or only for folders under the current location's parent
+- The `--remote`, `--no-remote`, `--remote-export`, and `--no-remote-export` launch flags are restored
+- Press Enter to steer the first prompt's turn, or `Ctrl+Q` to queue a follow-up behind it
+- Use `Ctrl+X` then `M` to switch models when the Discover shortcut is visible
+- `/limits predict` suggests a session AI-credit limit after Copilot Fusion High selects a model
+
+### Behavior Changes
+
+- The classic interactive transcript is removed; the CLI always uses the concise transcript, even if `CONCISE_TRANSCRIPT` is `false`
+- Copilot CLI recovers automatically from authorization errors caused by a plan change
+- In non-interactive mode, the model is asked once for a summary if it finishes tool work with an empty final answer
+- `copilot -p --silent` prints only the agent's response
+- `copilot -p` honors MCP sampling approvals saved for the current repository or directory
+- `copilot lsp list` reports JSON syntax errors with line and column
+- `/move` no longer exposes private files when a move fails partway through
 
 ---
 
