@@ -1,5 +1,10 @@
 # Documentation Updates
 
+## 2026-12-07 — Docs updated for v1.0.122
+
+- `README.md`: Bumped version note to v1.0.122
+- `16-new-features.md`: Added "New in v1.0.122" section (`workspaceIndependent` MCP option, sandbox-gated allow-all mode, `/lsp list`, `/restart` credit limits, Plan mode model warning, MCP OAuth fixes)
+
 ## 2026-12-04 — Docs updated for v1.0.121
 
 - `README.md`: Bumped version note to v1.0.121

@@ -10,6 +10,7 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 3. [Research Command (`/research`)](#research-command-research) — [Full guide →](19-research-command.md)
 
 ### Features covered in this file
+4. [New in v1.0.122](#new-in-v10122)
 4. [New in v1.0.121](#new-in-v10121)
 4. [New in v1.0.120](#new-in-v10120)
 4. [New in v1.0.119](#new-in-v10119)
@@ -122,6 +123,42 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 22. [Project Initialization (`/init`)](#project-initialization-init)
 23. [Enhanced Pull Request Creation (`/delegate`)](#enhanced-pull-request-creation-delegate)
 24. [Staying Up to Date](#staying-up-to-date)
+
+---
+
+## New in v1.0.122
+
+Released: 2026-12-07
+
+### Commands and Interface
+
+- `/lsp list` shows the project-configured language server when it overrides a user-configured server with the same name
+- `/restart` preserves AI credit limits set or removed with `/limits`, including in saved sessions
+- `/resume` accepts a short session ID even before you've sent a message in that session
+- `/memory on` tells you when Copilot Memory is unavailable because you're signed out of GitHub
+- `/diff` shows patches for small deleted or renamed files that share a path with a directory containing many changes
+- `/copy` leaves out partial replies replaced after an automatic retry
+- `/settings` shows an inline error when a numeric setting is blank or nonnumeric
+- Fixed-time `/after` reminders run shortly after your computer wakes if the time passed during sleep
+- Numbered checklists in the timeline show each step's number alongside its checkbox
+- Shows when Copilot CLI is reconnecting or hasn't received a response for a while
+
+### MCP and Plugins
+
+- Set `workspaceIndependent: true` in your MCP config to make tools from eligible local MCP servers available faster across workspaces
+- `/mcp edit` and `/mcp delete` point to the custom agent definition for agent-defined MCP servers
+- MCP OAuth sign-in and token refresh work when servers omit the token type or return a quoted token lifetime
+- Browser Use updated to 0.3.0
+- Set `COPILOT_OTEL_FILE_EXPORTER_MAX_BYTES` to opt in to size-based rollover for local OpenTelemetry exports
+
+### Permissions, Models, and Plan Mode
+
+- Organizations can permit allow-all mode only with mandatory sandbox enforcement
+- Plan mode starts with the session model and warns if the configured plan model can't be applied
+- Entra sign-ins that GitHub rejects early renew automatically on a later request, so you no longer need `/login`
+- `gh auth token` lookups that are briefly slow are retried instead of failing
+- When access to a Copilot Fusion tier is denied, the CLI explains the fallback model and points to `/model`
+- On short terminals, permission prompts show how many lines are hidden and require scrolling before approving
 
 ---
 
