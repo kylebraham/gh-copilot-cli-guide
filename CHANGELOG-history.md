@@ -1,5 +1,25 @@
 # Documentation Updates
 
+## 2026-12-08 — Docs updated for v1.0.123
+
+- `README.md`: Bumped version note to v1.0.123
+- `16-new-features.md`: Added "New in v1.0.123" section (programmatic tool calling setting, skill budget warning/`SKILL_CHAR_BUDGET`, `/model` picker updates, permission and Assisted Permissions changes, hosted session and compaction reliability fixes)
+
+## 2026-12-07 — Docs updated for v1.0.122
+
+- `README.md`: Bumped version note to v1.0.122
+- `16-new-features.md`: Added "New in v1.0.122" section (`workspaceIndependent` MCP option, sandbox-gated allow-all mode, `/lsp list`, `/restart` credit limits, Plan mode model warning, MCP OAuth fixes)
+
+## 2026-12-04 — Docs updated for v1.0.121
+
+- `README.md`: Bumped version note to v1.0.121
+- `16-new-features.md`: Added "New in v1.0.121" and "New in v1.0.120" sections (shared `/settings` dashboard, `transparentBackground`, ZIP plugin installs, `copilot skill remove` fix, `--extension-preload`, `--blind`, restored `--remote` flags, classic transcript removal)
+
+## 2026-12-03 — Docs updated for v1.0.119
+
+- `README.md`: Bumped version note to v1.0.119
+- `16-new-features.md`: Added "New in v1.0.119" section (Up-arrow recall of canceled prompts, session directory tool, OSC 7577 session resume, plugin update reporting, Assisted Permissions updates, `/move` and editing fixes)
+
 ## 2026-12-02 — Docs updated for v1.0.118
 
 - `README.md`: Bumped version note to v1.0.118
