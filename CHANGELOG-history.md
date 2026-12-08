@@ -1,5 +1,10 @@
 # Documentation Updates
 
+## 2026-12-08 — Docs updated for v1.0.123
+
+- `README.md`: Bumped version note to v1.0.123
+- `16-new-features.md`: Added "New in v1.0.123" section (programmatic tool calling setting, skill budget warning/`SKILL_CHAR_BUDGET`, `/model` picker updates, permission and Assisted Permissions changes, hosted session and compaction reliability fixes)
+
 ## 2026-12-07 — Docs updated for v1.0.122
 
 - `README.md`: Bumped version note to v1.0.122

@@ -10,6 +10,7 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 3. [Research Command (`/research`)](#research-command-research) — [Full guide →](19-research-command.md)
 
 ### Features covered in this file
+4. [New in v1.0.123](#new-in-v10123)
 4. [New in v1.0.122](#new-in-v10122)
 4. [New in v1.0.121](#new-in-v10121)
 4. [New in v1.0.120](#new-in-v10120)
@@ -123,6 +124,43 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 22. [Project Initialization (`/init`)](#project-initialization-init)
 23. [Enhanced Pull Request Creation (`/delegate`)](#enhanced-pull-request-creation-delegate)
 24. [Staying Up to Date](#staying-up-to-date)
+
+---
+
+## New in v1.0.123
+
+Released: 2026-12-08
+
+### Settings and Skills
+
+- Opt in to programmatic tool calling in `/settings` (off by default; restart Copilot CLI for changes to take effect)
+- Copilot CLI warns when skill information is shortened or omitted because it exceeds the prompt budget, and points to `SKILL_CHAR_BUDGET` to adjust the limit
+- `copilot -p` and `--resume` leave skills listed in `disabledSkills` out of the skill budget warning and skill list
+- Plugin install and update report the number of skills actually loaded
+
+### Commands and Interface
+
+- `/model` picker shows the active context window in bold and only shows Tab, arrow, and Enter hints when they work on the highlighted row
+- Dismiss Copilot Fusion feedback, session feedback, and Auto tier recommendation hints with Ctrl+X, then X
+- Press Esc once to cancel tool approval prompts or close pickers like `/model` and `/ide`
+- `/resume` explains why a saved session can't be loaded, and accepts a short session ID before the first prompt
+- `/delegate` works with GitHub remotes that use SSH over port 443 (`ssh.github.com`)
+- Context usage in the footer updates immediately after `/rewind` or `/undo`
+- Warning when entering Autopilot if the session's permission policy may automatically deny tool calls; Ctrl+C right after a turn ends now stops Autopilot
+- Directories added with `/add-dir` or approved for the session appear in the `@` picker
+
+### Permissions and Security
+
+- Internal session files now go through normal permission checks instead of being auto-trusted as workspace files
+- Assisted Permissions ask before touching unnamed remote hosts, review unrequested credential or private key searches, and prompt less for routine read-only chained commands, local Git merges, and file renames
+- Path access prompts show the full shell command and its intent
+
+### Reliability
+
+- Hosted and shared sessions no longer go offline when output arrives faster than the host can acknowledge
+- Reduced memory use in long-running sessions
+- Conversation compaction and image uploads retry with less history or without images when limits are hit
+- MCP sign-in fixes for non-expiring tokens and Microsoft Entra-protected servers; MCP servers start before prompts run after `/cd`
 
 ---
 
