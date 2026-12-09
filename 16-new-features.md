@@ -10,6 +10,7 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 3. [Research Command (`/research`)](#research-command-research) — [Full guide →](19-research-command.md)
 
 ### Features covered in this file
+4. [New in v1.0.124](#new-in-v10124)
 4. [New in v1.0.123](#new-in-v10123)
 4. [New in v1.0.122](#new-in-v10122)
 4. [New in v1.0.121](#new-in-v10121)
@@ -124,6 +125,41 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 22. [Project Initialization (`/init`)](#project-initialization-init)
 23. [Enhanced Pull Request Creation (`/delegate`)](#enhanced-pull-request-creation-delegate)
 24. [Staying Up to Date](#staying-up-to-date)
+
+---
+
+## New in v1.0.124
+
+Released: 2026-12-09
+
+### Voice, Models, and Interface
+
+- Use voice dictation to answer free-text prompts when Copilot asks a question or requests more information
+- Set `voice.language` to tell voice dictation which language to expect instead of relying on automatic detection
+- Choose a Copilot Fusion tier when launching the CLI in ACP mode with `--fusion-tier` or `--auto-tier`
+- Copilot CLI warns when the selected model does not support the reasoning effort in `settings.json`, and shows what it uses instead
+- Use the arrow keys in the `/model` picker to see which Auto and Fusion tiers are unavailable and why
+- View images up to 20 MiB instead of 10 MiB
+- Assistant notes show directly in the concise timeline without expanding tool calls
+- Set `COPILOT_BLIND_MODEL_LABEL` to display a custom label instead of "Model hidden" when running with `--blind`
+- Keep answer choices visible when Copilot asks a long question, and use Page Up and Page Down to read the rest
+- The grep and glob timeline entries show the actual folders searched
+
+### Sandbox, MCP, and Extensions
+
+- Set sandbox filesystem rules separately for Windows, Linux, and macOS using `sandbox.userPolicy.filesystem.platforms` in your settings
+- Use `/sandbox` to view and edit filesystem rules for one operating system or all of them
+- Set `oauthScopes` for remote MCP servers without specifying an `oauthClientId`
+- Signing in again with `/mcp auth` reconnects an MCP server that rejected your earlier sign-in
+- Computer Use is available on Linux
+- Built-in, trusted project, repository-enabled plugin, managed, and SDK-host extensions auto-launch without a launch prompt
+
+### Permissions and Fixes
+
+- Assisted Permissions prompts less for read-only MCP calls, Git commits and pushes chained with read-only commands, and temporary session files; approved actions run in background sessions without waiting; Autopilot keeps reviewing requests after repeated denials
+- The `ci-status` statusline item checks GitHub less often to save API rate limit
+- `/resume` no longer lists unnamed sessions closed without a message
+- Fixes for managed settings refresh, `/chronicle reindex`, Windows plugin marketplace updates, quota reset time zones, and transcript accuracy
 
 ---
 

@@ -1,5 +1,10 @@
 # Documentation Updates
 
+## 2026-12-09 — Docs updated for v1.0.124
+
+- `README.md`: Bumped version note to v1.0.124
+- `16-new-features.md`: Added "New in v1.0.124" section (voice dictation and `voice.language`, per-platform sandbox filesystem rules, `oauthScopes` for MCP, `--fusion-tier`/`--auto-tier`, Linux Computer Use, Assisted Permissions improvements)
+
 ## 2026-12-08 — Docs updated for v1.0.123
 
 - `README.md`: Bumped version note to v1.0.123
