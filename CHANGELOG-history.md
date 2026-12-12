@@ -1,5 +1,11 @@
 # Documentation Updates
 
+## 2026-12-12 — Docs updated for v1.0.125
+
+- `README.md`: Bumped version note to v1.0.125
+- `16-new-features.md`: Added "New in v1.0.125" section (`copilot sessions list`, ACP follow-up messages, macOS Mach service sandbox settings, MCP secret isolation and OAuth fixes, Assisted Permissions and shell approval hardening)
+- `00-cheat-sheet.md`: Added `copilot sessions list`
+
 ## 2026-12-09 — Docs updated for v1.0.124
 
 - `README.md`: Bumped version note to v1.0.124

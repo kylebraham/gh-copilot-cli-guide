@@ -10,6 +10,7 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 3. [Research Command (`/research`)](#research-command-research) — [Full guide →](19-research-command.md)
 
 ### Features covered in this file
+4. [New in v1.0.125](#new-in-v10125)
 4. [New in v1.0.124](#new-in-v10124)
 4. [New in v1.0.123](#new-in-v10123)
 4. [New in v1.0.122](#new-in-v10122)
@@ -125,6 +126,34 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 22. [Project Initialization (`/init`)](#project-initialization-init)
 23. [Enhanced Pull Request Creation (`/delegate`)](#enhanced-pull-request-creation-delegate)
 24. [Staying Up to Date](#staying-up-to-date)
+
+---
+
+## New in v1.0.125
+
+Released: 2026-12-11
+
+### Sessions and Interface
+
+- Use `copilot sessions list` to list local or remote sessions without opening the interactive CLI; add `--json` for script-friendly output
+- ACP clients can send follow-up messages to Copilot during an active turn without cancelling or restarting it
+- Press `i` on a Connector in `/config mcp` to view its documentation and upstream MCP endpoints when available
+
+### Sandbox, MCP, and Auth
+
+- On macOS, sandbox settings let you allow Mach service lookups by prefix and global Mach service registration by name or prefix
+- Remote MCP servers stay connected when a subscription's OAuth access token can be refreshed; stalled MCP sign-in renewals and tool-call waits now time out
+- MCP servers from repository plugins and project agents can no longer access your stored MCP secrets; user-configured servers keep access
+- `/delegate` and remote session screens use the account selected by `--auth-token-env`
+- `/user switch` lists only saved accounts and uses the selected account's saved credentials
+
+### Permissions and Fixes
+
+- Assisted Permissions reports verified destination, commit SHA, and fast-forward ancestry for Git pushes, and no longer treats approval to list files outside allowed directories as permission to delete them
+- Automatic read-only shell approval is stricter: Bash heredocs, `case` statements, ANSI-C quoting, and similar constructs now go through permission review
+- Authenticated remote clients can create sessions on Copilot CLI hosts by default; existing opt-outs stay in effect
+- Authorized telemetry is on by default for GitHub App installation tokens; opt out with `--disable-client-telemetry`
+- `/sandbox policy` shows the sandbox operating system and configured filesystem rules by OS
 
 ---
 

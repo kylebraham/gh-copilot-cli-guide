@@ -188,6 +188,7 @@
 | `--autopilot` | Shorthand for `--mode autopilot` — start in autopilot mode |
 | `--plan` | Shorthand for `--mode plan` — start in plan mode; combine with `--mode autopilot` to plan first, then implement automatically without waiting for approval (v1.0.79+) |
 | `--max-autopilot-continues N` | Cap the number of autonomous continuation steps |
+| `copilot sessions list [--json]` | List local or remote sessions without opening the interactive CLI (v1.0.125+) |
 | `--no-ask-user` | Never pause to ask clarifying questions |
 | `--continue` / `--resume` / `-r` | Resume the most recent session from CWD (accepts 7+ char ID prefix or session name); auto-inherits `--remote` for remote sessions; `-r` is a shorthand alias for `--resume` (v1.0.60) |
 | `--connect SESSION-ID` | Connect directly to a remote session by ID |
