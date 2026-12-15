@@ -10,6 +10,7 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 3. [Research Command (`/research`)](#research-command-research) — [Full guide →](19-research-command.md)
 
 ### Features covered in this file
+4. [New in v1.0.126](#new-in-v10126)
 4. [New in v1.0.125](#new-in-v10125)
 4. [New in v1.0.124](#new-in-v10124)
 4. [New in v1.0.123](#new-in-v10123)
@@ -126,6 +127,37 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 22. [Project Initialization (`/init`)](#project-initialization-init)
 23. [Enhanced Pull Request Creation (`/delegate`)](#enhanced-pull-request-creation-delegate)
 24. [Staying Up to Date](#staying-up-to-date)
+
+---
+
+## New in v1.0.126
+
+Released: 2026-12-14
+
+### Models and Settings
+
+- GPT-6.3 Astra appears in the `/model` picker for accounts with access
+- Use the `reasoningSummary` setting to choose automatic, concise, detailed, or no reasoning summaries
+- Switching back to your saved default model with `/model` keeps its saved reasoning effort and context window
+- `/resume` opens sessions whose last model was added by an extension instead of failing
+- Account-wide request limits now ask you to wait instead of offering to switch to Auto
+
+### Sandbox, MCP, and Plugins
+
+- Headless server mode reuses MCP OAuth sign-ins across processes that share the same `COPILOT_HOME`
+- Stalled MCP tool calls, sign-ins, and token refreshes now time out; `/mcp add` shows server-provided connection failure explanations
+- Sandboxed shells always isolate `GH_CONFIG_DIR`; if you relied on a readable `GH_CONFIG_DIR` with `sandbox.auth.gh` off, set `sandbox.auth.gh: true` for GitHub CLI authentication
+- With sandboxing enabled, Copilot can read text reference files bundled with active plugin skills
+- On Windows, `/sandbox` rejects new Enumerate-only path overlaps at save time; on macOS, local Git commands like `git status` work in the sandbox
+- Sandbox errors identify host rules that block a destination by resolved IP address and explain unset variables in denied paths (escape a literal `$` as `$$`)
+
+### Interface and Permissions
+
+- Directories added with `/add-dir` stay allowed across `/clear`, `/new`, `/resume`, and `/restart`
+- Press Backspace right after a pasted file path becomes an attachment to restore the path as plain text
+- Assisted Permissions can resume automatic approvals when its models become available again and approves more safe file listings and Git pushes
+- Copilot Fusion reuses earlier tool results when revising a response
+- Log out of an unavailable saved account directly from `/user switch`
 
 ---
 

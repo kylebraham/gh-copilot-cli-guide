@@ -1,5 +1,10 @@
 # Documentation Updates
 
+## 2026-12-15 — Docs updated for v1.0.126
+
+- `README.md`: Bumped version note to v1.0.126
+- `16-new-features.md`: Added "New in v1.0.126" section (GPT-6.3 Astra, `reasoningSummary` setting, MCP OAuth reuse and timeouts, sandbox `GH_CONFIG_DIR` isolation, `/add-dir` persistence)
+
 ## 2026-12-12 — Docs updated for v1.0.125
 
 - `README.md`: Bumped version note to v1.0.125
