@@ -1,5 +1,10 @@
 # Documentation Updates
 
+## 2026-12-16 — Docs updated for v1.0.128
+
+- `README.md`: Bumped version note to v1.0.128
+- `16-new-features.md`: Added "New in v1.0.128" section (Agent Plugins 1.1, audio attachments for GPT-6.3 Astra, saved-model preference, model fallback, Assisted Permissions improvements, compaction and schedule fixes)
+
 ## 2026-12-16 — Docs updated for v1.0.127
 
 - `README.md`: Bumped version note to v1.0.127

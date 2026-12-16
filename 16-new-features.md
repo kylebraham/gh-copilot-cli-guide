@@ -10,6 +10,7 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 3. [Research Command (`/research`)](#research-command-research) — [Full guide →](19-research-command.md)
 
 ### Features covered in this file
+4. [New in v1.0.128](#new-in-v10128)
 4. [New in v1.0.127](#new-in-v10127)
 4. [New in v1.0.126](#new-in-v10126)
 4. [New in v1.0.125](#new-in-v10125)
@@ -130,6 +131,35 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 24. [Staying Up to Date](#staying-up-to-date)
 
 ---
+
+## New in v1.0.128
+
+Released: 2026-12-16
+
+### Plugins, Models, and Prompts
+
+- Agent Plugins 1.1 support, including portable hooks and skills, plus MCP profiles and extensions
+- Attach WAV, MP3, M4A, WebM, and Ogg recordings to prompts when using GPT-6.3 Astra
+- Organizations can configure new sessions to prefer a user's saved model over the organization's default
+- Copilot CLI switches to an available model when your current model is retired or disabled for your account
+- The `/model` picker shows when models are loading and lets you retry if loading fails
+- Improved pasting of non-PNG images from the clipboard, including Windows bitmaps
+
+### Permissions and Sessions
+
+- Assisted Permissions skips a second approval prompt when you approve an eligible shell command that accesses paths outside your workspace
+- Assisted shell approval prompts summarize what long or compound commands do
+- Assisted Permissions prompts less often for eligible read-only PowerShell commands and `git -C` workspace inspections
+- Remote CLI sessions follow the host's approval and plugin policies instead of your local machine's
+- Recurring schedules stop after eight consecutive access denials or invalid request bodies, with an explanatory warning
+
+### Fixes and Performance
+
+- Waits for active `!` shell commands to finish before responding to background task completions
+- Prevents repeated automatic context compaction when it frees no space, and skips compaction when switching models in short sessions
+- Memories can be saved and voted on even when a scope or vote direction matches a redacted value
+- PowerShell commands start faster on Windows; on PowerShell 7.6+, Copilot-launched shells no longer support debugger attachment through the default named pipe
+- With device policy, Copilot enters the alternate screen after settings load
 
 ## New in v1.0.127
 
