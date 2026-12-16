@@ -10,6 +10,7 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 3. [Research Command (`/research`)](#research-command-research) — [Full guide →](19-research-command.md)
 
 ### Features covered in this file
+4. [New in v1.0.127](#new-in-v10127)
 4. [New in v1.0.126](#new-in-v10126)
 4. [New in v1.0.125](#new-in-v10125)
 4. [New in v1.0.124](#new-in-v10124)
@@ -127,6 +128,36 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 22. [Project Initialization (`/init`)](#project-initialization-init)
 23. [Enhanced Pull Request Creation (`/delegate`)](#enhanced-pull-request-creation-delegate)
 24. [Staying Up to Date](#staying-up-to-date)
+
+---
+
+## New in v1.0.127
+
+Released: 2026-12-15
+
+### Permissions and ACP
+
+- In manual permission mode, ACP sessions ask before running read-only shell commands (marked with `_meta["github.com/copilot"].readOnly: true`) unless a rule approves them or the client opts in with `approveReadOnlyShellCommands: true`
+- Approving a tool for the session or a location dismisses other pending permission prompts covered by that approval
+- Autopilot no longer stalls on plugin launch prompts when Assisted permissions are enabled
+- On Windows, Assisted Permissions avoids unnecessary prompts for eligible PowerShell commands that use temporary files and folders
+- Assisted Permissions automatic review failures are shown in the session timeline and in non-interactive prompt mode (`-p`)
+
+### Editing, Models, and Sessions
+
+- Copilot preserves indentation and whitespace outside the requested changes when editing part of a line, including in files with Windows line endings
+- Changing reasoning effort on newer GPT models keeps cached conversation context when supported
+- The `/model` picker no longer lists models disabled for selection when signed in with Microsoft 365 Copilot
+- Restarting `copilot --host-environment` keeps projects added by connected clients available under the same IDs
+- Non-interactive runs no longer fail when the model returns an empty final response after using tools
+
+### Fixes
+
+- Fixed inflated context usage estimates after GPT's hosted tool search loads MCP tools
+- .NET builds with SourceLink work in sandboxed shell commands without access to your global Git config
+- Queued prompts no longer get stuck when your organization's MCP policy refreshes while a subagent is running
+- Pending `run_program` calls with a description resume correctly after restart
+- Updated time zone rules for scheduled runs and quota reset times
 
 ---
 
