@@ -1,5 +1,11 @@
 # Documentation Updates
 
+## 2026-12-19 — Docs updated for v1.0.129
+
+- `README.md`: Bumped version note to v1.0.129
+- `16-new-features.md`: Added "New in v1.0.129" section (saved folder access, project skills/MCP config, `sandbox.computerUseBypass`, sandbox and Assisted Permissions updates, settings errors, fixes)
+- `04-slash-commands.md`, `00-cheat-sheet.md`: Documented `/add-dir --save` and `/remove-dir`
+
 ## 2026-12-16 — Docs updated for v1.0.128
 
 - `README.md`: Bumped version note to v1.0.128

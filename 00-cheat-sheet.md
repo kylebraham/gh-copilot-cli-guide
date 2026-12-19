@@ -87,7 +87,8 @@
 |---------|-------------|
 | `/cwd` | Show current working directory; persists across session resumes (v1.0.65+) |
 | `/add-dir` | Add a directory to the active context; a relative `--add-dir`/`--plugin-dir` path resolves against the session's working directory under `--resume=<id>`/`--worktree`, and after `-C` is applied (v1.0.83+) |
-| `/list-dirs` | List all directories currently in context |
+| `/list-dirs` | List all directories currently in context, including saved folders (v1.0.129+) |
+| `/remove-dir` | Revoke a saved folder (added with `/add-dir <dir> --save`) (v1.0.129+) |
 
 ### Code & GitHub
 | Command | Description |

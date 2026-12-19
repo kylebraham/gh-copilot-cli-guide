@@ -10,6 +10,7 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 3. [Research Command (`/research`)](#research-command-research) — [Full guide →](19-research-command.md)
 
 ### Features covered in this file
+4. [New in v1.0.129](#new-in-v10129)
 4. [New in v1.0.128](#new-in-v10128)
 4. [New in v1.0.127](#new-in-v10127)
 4. [New in v1.0.126](#new-in-v10126)
@@ -129,6 +130,40 @@ This file covers recent additions to GitHub Copilot CLI. Features marked with "F
 22. [Project Initialization (`/init`)](#project-initialization-init)
 23. [Enhanced Pull Request Creation (`/delegate`)](#enhanced-pull-request-creation-delegate)
 24. [Staying Up to Date](#staying-up-to-date)
+
+---
+
+## New in v1.0.129
+
+Released: 2026-12-18
+
+### Directories, Skills, and MCP
+
+- Save folder access for future sessions in the same repository with `/add-dir <dir> --save` or eligible permission prompts; view saved folders with `/list-dirs` and revoke with `/remove-dir`
+- Project skills load from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json` in trusted workspaces
+- Agent Plugins skills that use Copilot-specific frontmatter fields now load, with warnings for unknown fields
+- Remote MCP servers support custom OAuth callback paths via `auth.redirectPath` (fixes Figma MCP sign-in)
+- MCP tools waiting for sign-in or authorization are shown, and unanswered sign-in requests time out sooner
+- Tool search recognizes already-loaded MCP tools and reports when MCP servers are still starting
+
+### Sandbox and Permissions
+
+- Built-in Computer Use is disabled by default when MCP sandboxing is enabled; opt in with `sandbox.computerUseBypass` (supports managed settings and the `/sandbox` dialog)
+- Sandboxed processes can no longer access the host SSH agent on Linux and macOS, and get a private temporary directory by default
+- When the sandbox blocks a host, Copilot names the blocked host so you can allow it
+- `/logout` clears the signed-out account's sandbox rules while keeping device-managed protections
+- Assisted Permissions can review MCP and custom tool calls that don't match an enterprise permission rule (explicit ask rules still require approval)
+- Assisted Permissions confirms before deleting a remote Git branch or tag when recovery can't be verified
+- PowerShell commands with ambiguous quoting go through permission review instead of being auto-approved as read-only
+
+### Settings, Sessions, and Fixes
+
+- Malformed `settings.json` produces actionable errors; non-interactive runs now exit with an error instead of ignoring it
+- `copilot sessions list` fits your terminal, and `--local` is faster with large histories
+- Plan mode more consistently blocks in-place edits to workspace files by GNU sed
+- `/user switch` keeps other CLI sessions on their original accounts
+- Copilot Fusion shows progress while collapsed, falls back to another model when needed, and can collect feedback
+- Code search indexing is requested only when a search needs it, not at startup
 
 ---
 

@@ -425,6 +425,8 @@ Add a directory to the allowed list for file access.
 
 Relative paths (e.g., `./src`, `../sibling`) are accepted and automatically resolved to their absolute equivalents.
 
+> **v1.0.129+:** Use `/add-dir <dir> --save` to keep folder access for future sessions in the same repository. View saved folders with `/list-dirs` and revoke access with `/remove-dir`.
+
 **Security note:** Only add trusted directories.
 
 ### /list-dirs
